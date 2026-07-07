@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Exclude existing physical files or directories from rewriting
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route clean URLs to the index.php front controller
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]

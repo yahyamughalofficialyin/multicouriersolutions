@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 480" width="100%" height="100%">
+  <!-- Definition of drop shadow filters -->
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1E3A5F" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <!-- 1. TOP FACE: Navy Blue (#1E3A5F) with Light Blue Plane -->
+    <path d="M190,40 L275,82 C280,84 280,89 275,91 L190,132 C185,134 177,134 172,132 L87,91 C82,89 82,84 87,82 L172,40 C177,38 185,38 190,40 Z" fill="#1E3A5F"/>
+    
+    <!-- Light Blue Airplane (#4AA3D9) pointing downwards -->
+    <g transform="translate(0, 0)">
+      <!-- Fuselage -->
+      <rect x="178" y="52" width="6" height="64" rx="3" fill="#4AA3D9"/>
+      <!-- Wings -->
+      <path d="M142,88 L220,88 L184,103 L178,103 Z" fill="#4AA3D9"/>
+      <!-- Tail stabilizer -->
+      <path d="M162,60 L200,60 L184,68 L178,68 Z" fill="#4AA3D9"/>
+      <!-- Front nose highlight -->
+      <circle cx="181" cy="116" r="3" fill="#4AA3D9"/>
+    </g>
+
+    <!-- 2. LEFT FACE: Golden Yellow (#F4B400) with Brown Scooter -->
+    <path d="M80,102 L165,144 C170,146 173,151 173,157 L173,257 C173,264 167,270 160,272 L75,230 C70,228 67,223 67,217 L67,117 C67,110 73,104 80,102 Z" fill="#F4B400"/>
+    
+    <!-- Brown Scooter & Delivery cargo rider details -->
+    <g transform="translate(-8, -8)">
+      <!-- Scooter Wheels -->
+      <circle cx="102" cy="208" r="8" fill="#2B1B12" />
+      <circle cx="102" cy="208" r="4" fill="#F4B400" />
+      <circle cx="142" cy="228" r="8" fill="#2B1B12" />
+      <circle cx="142" cy="228" r="4" fill="#F4B400" />
+      <!-- Frame & handle -->
+      <path d="M102,208 L110,183 L137,196 M110,183 L117,185" stroke="#2B1B12" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+      <!-- Seat & base -->
+      <path d="M104,203 Q117,201 122,208 L137,215" stroke="#2B1B12" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+      <!-- Cargo Box -->
+      <path d="M122,198 L127,173 L142,181 L140,203 Z" fill="#2B1B12"/>
+      <!-- Scooter windshield / rider grip -->
+      <path d="M107,178 L104,166" stroke="#2B1B12" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="104" cy="164" r="2.5" fill="#2B1B12"/>
+      <!-- Motion lines behind scooter -->
+      <line x1="150" y1="183" x2="162" y2="189" stroke="#2B1B12" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="148" y1="198" x2="160" y2="204" stroke="#2B1B12" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="146" y1="213" x2="158" y2="219" stroke="#2B1B12" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- 3. RIGHT FACE: Deep Brown/Black (#2B1B12) with Red/Burnt Orange Truck -->
+    <path d="M189,144 L274,102 C281,99 287,104 287,111 L287,211 C287,217 284,222 279,225 L194,267 C188,270 181,266 181,259 L181,159 C181,152 184,147 189,144 Z" fill="#2B1B12"/>
+    
+    <!-- Red/Orange cargo truck details -->
+    <g transform="translate(6, -6)">
+      <!-- Truck Wheels (white rim, dark stroke) -->
+      <circle cx="206" cy="228" r="8" fill="#F8FAFC" stroke="#2B1B12" stroke-width="3.5"/>
+      <circle cx="250" cy="206" r="8" fill="#F8FAFC" stroke="#2B1B12" stroke-width="3.5"/>
+      <!-- Cargo Body -->
+      <path d="M193,173 L233,153 L233,198 L193,218 Z" fill="#C65A1E"/>
+      <!-- Truck Cab -->
+      <path d="M233,173 L253,163 C256,161 258,163 258,166 L258,188 L233,200 Z" fill="#C65A1E"/>
+      <!-- Cabin Window -->
+      <path d="M240,170 L251,165 L251,176 L240,181 Z" fill="#2B1B12"/>
+      <!-- Cabin details (bumper/lights) -->
+      <line x1="258" y1="188" x2="252" y2="191" stroke="#2B1B12" stroke-width="3"/>
+      <!-- Motion lines behind truck -->
+      <line x1="183" y1="183" x2="173" y2="188" stroke="#C65A1E" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="186" y1="196" x2="176" y2="201" stroke="#C65A1E" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Typography elements below the logo icon -->
+  <!-- MULTI (Deep Brown/Black) -->
+  <text x="180" y="325" font-family="'Outfit', 'Inter', sans-serif" font-weight="900" font-size="28" fill="#2B1B12" text-anchor="middle" letter-spacing="6">MULTI</text>
+  
+  <!-- COURIER (Deep Navy Blue) -->
+  <text x="180" y="375" font-family="'Outfit', 'Inter', sans-serif" font-weight="900" font-size="48" fill="#1E3A5F" text-anchor="middle" letter-spacing="3">COURIER</text>
+  
+  <!-- SOLUTIONS (Golden Yellow) -->
+  <text x="180" y="420" font-family="'Outfit', 'Inter', sans-serif" font-weight="800" font-size="24" fill="#F4B400" text-anchor="middle" letter-spacing="11">SOLUTIONS</text>
+</svg>

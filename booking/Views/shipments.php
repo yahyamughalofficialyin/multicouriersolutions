@@ -124,24 +124,26 @@
                 <?php 
                   $isEligibleForCancel = (in_array($s['current_status'], ['underoperation', 'picked_up']) && empty($s['manifest_no']) && empty($s['rider_manifest_no']));
                 ?>
-                <div style="display:flex; gap:0.5rem; justify-content:center; align-items:center;">
-                  <a href="<?= BOOKING_URL ?>/shipment?id=<?= urlencode($s['tracking_id']) ?>" class="btn btn-outline" style="padding:0.4rem 0.8rem; font-size:0.8rem; border-radius:var(--radius-sm); font-weight:800; border-color:var(--primary-royal); color:var(--primary-royal);">
-                    Details &rarr;
+                <div style="display:flex; gap:0.4rem; justify-content:center; align-items:center;">
+                  <a href="<?= BOOKING_URL ?>/shipment?id=<?= urlencode($s['tracking_id']) ?>" class="btn btn-outline" style="padding:0.4rem 0.6rem; display:inline-flex; align-items:center; justify-content:center; border-color:var(--primary-royal); color:var(--primary-royal);" title="Details / Tracking Log">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
                   </a>
-                  <button type="button" onclick="window.open('<?= BOOKING_URL ?>/pdf?id=<?= urlencode($s['tracking_id']) ?>', '_blank');" class="btn btn-outline" style="padding:0.4rem 0.8rem; font-size:0.8rem; border-radius:var(--radius-sm); font-weight:800; border-color:var(--primary-navy); color:var(--primary-navy);">
-                    Print Slip
+                  <button type="button" onclick="window.open('<?= BOOKING_URL ?>/pdf?id=<?= urlencode($s['tracking_id']) ?>', '_blank');" class="btn btn-outline" style="padding:0.4rem 0.6rem; display:inline-flex; align-items:center; justify-content:center; border-color:var(--primary-navy); color:var(--primary-navy);" title="Print Booking Slip">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 3H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
                   </button>
-                  <button type="button" onclick="window.open('<?= BOOKING_URL ?>/label?id=<?= urlencode($s['tracking_id']) ?>', '_blank');" class="btn btn-outline" style="padding:0.4rem 0.8rem; font-size:0.8rem; border-radius:var(--radius-sm); font-weight:800; border-color:var(--primary-royal); color:var(--primary-royal);">
-                    Print Label
-                  </button>
+                  <?php if (($s['product_type'] ?? '') === 'COD'): ?>
+                    <button type="button" onclick="window.open('<?= BOOKING_URL ?>/label?id=<?= urlencode($s['tracking_id']) ?>', '_blank');" class="btn btn-outline" style="padding:0.4rem 0.6rem; display:inline-flex; align-items:center; justify-content:center; border-color:#059669; color:#059669;" title="Print Shipping Label">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16zM6.5 13c-.83 0-1.5-.67-1.5-1.5S5.67 10 6.5 10 8 10.67 8 11.5 7.33 13 6.5 13z"/></svg>
+                    </button>
+                  <?php endif; ?>
                   <?php if ($s['product_type'] === 'International'): ?>
-                    <a href="<?= BASE_URL ?>/public/assets/Invoices/<?= urlencode($s['tracking_id']) ?>_Invoice.xls" download class="btn btn-outline" style="padding:0.4rem 0.8rem; font-size:0.8rem; border-radius:var(--radius-sm); font-weight:800; border-color:#10B981; color:#10B981; text-decoration:none;">
-                      Invoice
+                    <a href="<?= BASE_URL ?>/public/assets/Invoices/<?= urlencode($s['tracking_id']) ?>_Invoice.xls" download class="btn btn-outline" style="padding:0.4rem 0.6rem; display:inline-flex; align-items:center; justify-content:center; border-color:#10B981; color:#10B981; text-decoration:none;" title="Download Excel Invoice">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
                     </a>
                   <?php endif; ?>
                   <?php if ($isEligibleForCancel): ?>
-                    <button type="button" onclick="cancelShipmentRequest('<?= htmlspecialchars($s['tracking_id']) ?>')" class="btn btn-outline" style="padding:0.4rem 0.8rem; font-size:0.8rem; border-radius:var(--radius-sm); font-weight:800; border-color:#EF4444; color:#EF4444; background:#FFF5F5;">
-                      Cancel
+                    <button type="button" onclick="cancelShipmentRequest('<?= htmlspecialchars($s['tracking_id']) ?>')" class="btn btn-outline" style="padding:0.4rem 0.6rem; display:inline-flex; align-items:center; justify-content:center; border-color:#EF4444; color:#EF4444; background:#FFF5F5;" title="Cancel Shipment">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C6.47 2 2 6.47 2 12s6.47 10 10 10 10-6.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></svg>
                     </button>
                   <?php endif; ?>
                 </div>

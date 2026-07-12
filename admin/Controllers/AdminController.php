@@ -285,15 +285,74 @@ class AdminController {
                 'email' => trim($_POST['email'] ?? ''),
                 'phone' => trim($_POST['phone'] ?? ''),
                 'password' => trim($_POST['password'] ?? ''),
-                'role' => trim($_POST['role'] ?? '')
+                'role' => trim($_POST['role'] ?? ''),
+                'location' => trim($_POST['location'] ?? '')
             ];
 
-            if ($data['name'] && $data['email'] && $data['phone'] && $data['password'] && $data['role']) {
-                Employee::create($data);
-                $_SESSION['flash_msg'] = 'Employee added successfully.';
+            if ($data['name'] && $data['email'] && $data['phone'] && $data['password'] && $data['role'] && $data['location']) {
+                try {
+                    Employee::create($data);
+                    $_SESSION['flash_msg'] = 'Employee added successfully.';
+                } catch (\PDOException $e) {
+                    if ($e->getCode() == 23000 || strpos($e->getMessage(), '1062') !== false) {
+                        $_SESSION['flash_msg'] = 'Error: An employee with this email address is already registered.';
+                    } else {
+                        $_SESSION['flash_msg'] = 'Error: ' . $e->getMessage();
+                    }
+                }
             } else {
                 $_SESSION['flash_msg'] = 'Error: Please fill in all required fields.';
             }
+        }
+        header('Location: ' . ADMIN_URL . '/employees');
+        exit();
+    }
+
+    /**
+     * Edit employee action handler
+     */
+    public function employeeEdit() {
+        $id = intval($_GET['id'] ?? 0);
+        $employee = Employee::getById($id);
+        if (!$employee) {
+            $_SESSION['flash_msg'] = 'Error: Employee record not found.';
+            header('Location: ' . ADMIN_URL . '/employees');
+            exit();
+        }
+        $this->render('employee-edit', ['employee' => $employee]);
+    }
+
+    /**
+     * Update employee action handler
+     */
+    public function employeeUpdate() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $id = intval($_POST['id'] ?? 0);
+            $data = [
+                'name' => trim($_POST['name'] ?? ''),
+                'email' => trim($_POST['email'] ?? ''),
+                'phone' => trim($_POST['phone'] ?? ''),
+                'role' => trim($_POST['role'] ?? ''),
+                'location' => trim($_POST['location'] ?? ''),
+                'password' => trim($_POST['password'] ?? '') // Optional password update
+            ];
+
+            if ($id > 0 && $data['name'] && $data['email'] && $data['phone'] && $data['role'] && $data['location']) {
+                try {
+                    Employee::update($id, $data);
+                    $_SESSION['flash_msg'] = 'Employee profile updated successfully.';
+                } catch (\PDOException $e) {
+                    if ($e->getCode() == 23000 || strpos($e->getMessage(), '1062') !== false) {
+                        $_SESSION['flash_msg'] = 'Error: An employee with this email address is already registered.';
+                    } else {
+                        $_SESSION['flash_msg'] = 'Error: ' . $e->getMessage();
+                    }
+                }
+            } else {
+                $_SESSION['flash_msg'] = 'Error: Please fill in all required fields.';
+            }
+            header('Location: ' . ADMIN_URL . '/employee/edit?id=' . $id);
+            exit();
         }
         header('Location: ' . ADMIN_URL . '/employees');
         exit();

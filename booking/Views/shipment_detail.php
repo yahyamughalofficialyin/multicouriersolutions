@@ -25,10 +25,12 @@ function formatCurrency($value, $isInternational) {
       <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
       Print Booking Slip
     </button>
-    <button onclick="window.open('<?= BOOKING_URL ?>/label?id=<?= urlencode($shipment['tracking_id']) ?>', '_blank');" class="btn btn-outline" style="display:inline-flex; align-items:center; gap:0.5rem; border-color:var(--primary-navy); color:var(--primary-navy);">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
-      Print Shipping Label
-    </button>
+    <?php if (($shipment['product_type'] ?? '') === 'COD'): ?>
+      <button onclick="window.open('<?= BOOKING_URL ?>/label?id=<?= urlencode($shipment['tracking_id']) ?>', '_blank');" class="btn btn-outline" style="display:inline-flex; align-items:center; gap:0.5rem; border-color:var(--primary-navy); color:var(--primary-navy);">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+        Print Shipping Label
+      </button>
+    <?php endif; ?>
     <?php if ($isInternational): ?>
       <a href="<?= BASE_URL ?>/public/assets/Invoices/<?= urlencode($shipment['tracking_id']) ?>_Invoice.xls" download class="btn btn-outline" style="display:inline-flex; align-items:center; gap:0.5rem; border-color:#10B981; color:#10B981; text-decoration:none;">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>

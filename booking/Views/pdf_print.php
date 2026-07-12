@@ -16,7 +16,7 @@ function formatCurrency($value, $isInternational) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Airway Bill - <?= htmlspecialchars($shipment['tracking_id']) ?></title>
+  <title><?= htmlspecialchars($shipment['tracking_id']) ?>_Slip</title>
   
   <style>
     body {

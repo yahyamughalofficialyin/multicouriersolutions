@@ -71,6 +71,8 @@ $routes = [
     // Employees Management
     'employees' => ['Admin\Controllers\AdminController', 'employees'],
     'employee/create' => ['Admin\Controllers\AdminController', 'employeeCreate'],
+    'employee/edit' => ['Admin\Controllers\AdminController', 'employeeEdit'],
+    'employee/update' => ['Admin\Controllers\AdminController', 'employeeUpdate'],
     'employee/delete' => ['Admin\Controllers\AdminController', 'employeeDelete'],
     
     // Settings

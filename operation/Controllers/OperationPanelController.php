@@ -28,7 +28,13 @@ class OperationPanelController {
         $db = Database::getConnection();
         
         // 1. Fetch bookings whose status is 'underoperation' and do not have a rider manifest assigned
-        $stmt = $db->query("SELECT * FROM shipments WHERE current_status = 'underoperation' AND rider_manifest_no IS NULL ORDER BY id DESC");
+        $stmt = $db->query("
+            SELECT s.*, e.name AS booked_by_employee_name, e.location AS employee_location
+            FROM shipments s
+            LEFT JOIN employees e ON s.booked_by_employee_id = e.id
+            WHERE s.current_status = 'underoperation' AND s.rider_manifest_no IS NULL
+            ORDER BY s.id DESC
+        ");
         $shipments = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
         // 2. Fetch all riders

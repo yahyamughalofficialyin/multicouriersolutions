@@ -10,7 +10,7 @@ $isInternational = ($shipment['product_type'] === 'International');
 if (!function_exists('formatCurrency')) {
     function formatCurrency($value, $isInternational) {
         if ($isInternational) {
-            return '$' . number_format($value / 280.0, 2);
+            return '$ ' . number_format($value / 280.0, 2);
         }
         return 'Rs. ' . number_format($value);
     }
@@ -21,13 +21,13 @@ if (!function_exists('formatCurrency')) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shipping Label - <?= htmlspecialchars($shipment['tracking_id']) ?></title>
+  <title><?= htmlspecialchars($shipment['tracking_id']) ?>_Label</title>
   
   <style>
     body {
       font-family: Arial, sans-serif;
       margin: 0;
-      padding: 10px;
+      padding: 0;
       color: #000000;
       background: #ffffff;
       font-size: 11px;
@@ -36,268 +36,256 @@ if (!function_exists('formatCurrency')) {
     
     .label-container {
       width: 100%;
-      max-width: 450px;
+      max-width: 420px;
       border: 3px solid #000000;
-      padding: 12px;
-      margin: 0 auto;
+      margin: 10px auto;
       box-sizing: border-box;
+      background: #ffffff;
     }
     
-    .label-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    /* Grid sections separated by thick borders */
+    .section-border {
       border-bottom: 2px solid #000000;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
+      padding: 8px;
     }
     
-    .label-header img {
-      height: 35px;
+    .section-border:last-child {
+      border-bottom: none;
+    }
+    
+    /* Top Header Section styling */
+    .top-header-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 5px;
+    }
+    
+    .logo-name-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .logo-name-col img {
+      height: 30px;
       object-fit: contain;
+      align-self: flex-start;
+      margin-bottom: 4px;
     }
     
-    .label-title-box {
-      text-align: right;
-    }
-    
-    .label-title-box h2 {
-      margin: 0 0 2px 0;
-      font-size: 16px;
-      font-weight: 900;
+    .logo-name-col h1 {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 800;
       letter-spacing: 0.5px;
     }
     
-    .label-title-box span {
-      font-size: 9px;
-      font-weight: 700;
-      color: #555555;
-    }
-
-    .routing-banner {
-      background: #000000;
-      color: #ffffff;
-      text-align: center;
-      padding: 6px;
-      font-size: 15px;
+    .tracking-code-header {
+      font-size: 18px;
       font-weight: 900;
-      margin-bottom: 10px;
-      letter-spacing: 1px;
+      margin: 4px 0 0 0;
+      letter-spacing: 0.5px;
     }
     
-    .info-grid {
+    .barcode-qr-row {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
+      grid-template-columns: 1fr 65px;
+      gap: 10px;
+      align-items: center;
+      margin-top: 6px;
     }
     
-    .info-box {
+    .barcode-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .barcode-col img {
+      width: 100%;
+      height: 40px;
+      object-fit: contain;
+    }
+    
+    .qr-col {
+      width: 65px;
+      height: 65px;
       border: 1px solid #000000;
-      padding: 6px;
-      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
     }
     
-    .info-box-title {
+    .qr-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    
+    /* Section Headings */
+    .heading-title {
+      font-size: 12px;
       font-weight: 900;
-      font-size: 10px;
-      margin-bottom: 4px;
-      border-bottom: 1px solid #000000;
+      letter-spacing: 1px;
+      border-bottom: 1.5px solid #000000;
       padding-bottom: 2px;
-    }
-
-    .info-box.receiver-box {
-      border: 2px solid #000000;
-      background: #fdfdfd;
+      margin-bottom: 6px;
     }
     
-    .info-box.receiver-box .info-box-title {
-      border-bottom: 2px solid #000000;
-      font-size: 11px;
+    .details-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      line-height: 1.4;
     }
-
-    .receiver-address-large {
+    
+    .details-list li {
+      margin-bottom: 2px;
+    }
+    
+    .details-list strong {
+      display: inline-block;
+      width: 75px;
+    }
+    
+    /* Receiver address needs to be bold and large */
+    .receiver-address-block {
       font-size: 12px;
       font-weight: 800;
       line-height: 1.3;
       margin-top: 4px;
     }
     
-    .barcode-qr-section {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 2px solid #000000;
-      border-bottom: 2px solid #000000;
-      padding: 10px 0;
-      margin-bottom: 10px;
-      gap: 15px;
+    /* Prominent COD Amount Box styling */
+    .cod-amount-box {
+      background: #000000;
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 5px;
+      margin-top: 2px;
     }
     
-    .barcode-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    .barcode-area img {
-      max-width: 100%;
-      height: 48px;
-      object-fit: contain;
-    }
-    
-    .tracking-code-text {
-      font-family: 'Courier New', Courier, monospace;
+    .cod-amount-title {
       font-size: 14px;
       font-weight: 900;
-      letter-spacing: 1px;
-      margin-top: 4px;
+      letter-spacing: 2px;
+      margin-bottom: 3px;
     }
     
-    .qr-area {
-      width: 75px;
-      height: 75px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid #000000;
-      padding: 2px;
-      background: #ffffff;
+    .cod-amount-value {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
     }
     
-    .qr-area img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .specs-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 10px;
+    /* Instructions card style */
+    .instructions-card {
       font-size: 9px;
+      line-height: 1.4;
     }
     
-    .specs-table th, .specs-table td {
-      border: 1px solid #000000;
-      padding: 4px 6px;
-      text-align: left;
-    }
-    
-    .specs-table th {
-      background: #f2f2f2;
-      font-weight: 800;
-      width: 35%;
-    }
-
-    .instructions-box {
-      border: 1px dashed #000000;
-      padding: 6px;
-      font-size: 9px;
-      margin-bottom: 8px;
-      background: #fafafa;
-    }
-
-    .footer-text {
+    .footer-section {
       text-align: center;
-      font-size: 7.5px;
+      font-size: 8px;
       font-weight: 700;
-      color: #555555;
-      border-top: 1px solid #000000;
-      padding-top: 6px;
-      margin-top: 6px;
+      color: #333333;
+      padding: 6px;
+      border-top: 2px solid #000000;
     }
   </style>
 </head>
 <body>
 
   <div class="label-container">
-    <!-- Header -->
-    <div class="label-header">
-      <img src="<?= BASE_URL ?>/public/assets/images/logo.png" alt="MCS Logo">
-      <div class="label-title-box">
-        <h2>SHIPPING LABEL</h2>
-        <span>Multi Courier Solutions</span>
-      </div>
-    </div>
-
-    <!-- Routing Banner -->
-    <div class="routing-banner">
-      <?= htmlspecialchars($shipment['origin'] ?: 'KHI') ?> TO <?= htmlspecialchars($shipment['destination'] ?: 'LHE') ?>
-    </div>
-
-    <!-- Info Blocks -->
-    <div class="info-grid">
-      <!-- Shipper Info -->
-      <div class="info-box">
-        <div class="info-box-title">Shipper details</div>
-        <strong>Sender:</strong> <?= htmlspecialchars($shipment['sender_name']) ?><br>
-        <strong>Phone:</strong> <?= htmlspecialchars($shipment['sender_phone']) ?><br>
-        <strong>Address:</strong> <?= htmlspecialchars($shipment['sender_address']) ?>
+    <!-- Top Header Section -->
+    <div class="section-border">
+      <div class="top-header-row">
+        <div class="logo-name-col">
+          <img src="<?= BASE_URL ?>/public/assets/logo.png" alt="MCS Logo">
+          <h1>MULTI COURIER SOLUTIONS</h1>
+        </div>
+        <div style="text-align: right; display:flex; flex-direction:column; justify-content:center;">
+          <span style="font-size: 9px; font-weight: 800; color: #555555;">SHIPPING LABEL</span>
+          <span style="font-size: 8px; font-weight: 700; color: #777777;">ROUTE: <?= htmlspecialchars($shipment['origin'] ?: 'KHI') ?> - <?= htmlspecialchars($shipment['destination'] ?: 'LHE') ?></span>
+        </div>
       </div>
       
-      <!-- Receiver Info -->
-      <div class="info-box receiver-box">
-        <div class="info-box-title">Receiver details (Deliver To)</div>
-        <strong>Name:</strong> <?= htmlspecialchars($shipment['receiver_name']) ?><br>
-        <strong>Phone:</strong> <?= htmlspecialchars($shipment['receiver_phone']) ?><br>
-        <div class="receiver-address-large">
-          <strong>Address:</strong> <?= htmlspecialchars($shipment['receiver_address']) ?>
+      <div class="barcode-qr-row">
+        <div class="barcode-col">
+          <img src="https://bwipjs-api.metafloor.com/?bcid=code128&text=<?= urlencode($shipment['tracking_id']) ?>&scale=2&rotate=N&includetext" alt="Barcode">
+          <div class="tracking-code-header"><?= htmlspecialchars($shipment['tracking_id']) ?></div>
+        </div>
+        <div class="qr-col">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=<?= urlencode($shipment['tracking_id']) ?>" alt="QR">
         </div>
       </div>
     </div>
 
-    <!-- Barcode & QR Code Section -->
-    <div class="barcode-qr-section">
-      <div class="barcode-area">
-        <img src="https://bwipjs-api.metafloor.com/?bcid=code128&text=<?= urlencode($shipment['tracking_id']) ?>&scale=2&rotate=N&includetext" alt="AWB Barcode">
-        <div class="tracking-code-text"><?= htmlspecialchars($shipment['tracking_id']) ?></div>
-      </div>
-      <div class="qr-area">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=<?= urlencode($shipment['tracking_id']) ?>" alt="QR Code">
+    <!-- Receiver Details Section -->
+    <div class="section-border">
+      <div class="heading-title">RECEIVER DETAILS</div>
+      <ul class="details-list">
+        <li><strong>NAME:</strong> <?= htmlspecialchars($shipment['receiver_name']) ?></li>
+        <li><strong>PHONE:</strong> <?= htmlspecialchars($shipment['receiver_phone']) ?></li>
+        <li><strong>CITY:</strong> <?= htmlspecialchars($shipment['destination'] ?: 'N/A') ?></li>
+        <li class="receiver-address-block"><strong>ADDRESS:</strong> <?= htmlspecialchars($shipment['receiver_address']) ?></li>
+      </ul>
+    </div>
+
+    <!-- Shipper Details Section -->
+    <div class="section-border">
+      <div class="heading-title">SHIPPER DETAILS</div>
+      <ul class="details-list">
+        <li><strong>NAME:</strong> <?= htmlspecialchars($shipment['sender_name']) ?></li>
+        <li><strong>PHONE:</strong> <?= htmlspecialchars($shipment['sender_phone']) ?></li>
+        <li><strong>CITY:</strong> <?= htmlspecialchars($shipment['origin'] ?: 'N/A') ?></li>
+        <li><strong>ADDRESS:</strong> <?= htmlspecialchars($shipment['sender_address']) ?></li>
+      </ul>
+    </div>
+
+    <!-- Shipment Details Section -->
+    <div class="section-border">
+      <div class="heading-title">SHIPMENT DETAILS</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; line-height: 1.4;">
+        <div>
+          <div><strong>CONTENTS:</strong> <?= htmlspecialchars($shipment['contents_items']) ?></div>
+          <div><strong>SERVICE:</strong> <?= htmlspecialchars($shipment['product_type']) ?> - <?= htmlspecialchars($shipment['product_subtype']) ?></div>
+          <div><strong>WEIGHT:</strong> <?= htmlspecialchars($shipment['weight']) ?> KG</div>
+          <div><strong>PCS:</strong> <?= htmlspecialchars($shipment['pieces']) ?></div>
+        </div>
+        <div>
+          <div><strong>DATE:</strong> <?= date('d-M-Y', strtotime($shipment['created_at'])) ?></div>
+          <div><strong>TIME:</strong> <?= date('h:i A', strtotime($shipment['created_at'])) ?></div>
+          <div><strong>TYPE:</strong> <?= htmlspecialchars($shipment['booking_type'] ?? 'Normal') ?></div>
+          <div><strong>DEST:</strong> <?= htmlspecialchars($shipment['destination'] ?: 'N/A') ?></div>
+        </div>
       </div>
     </div>
 
-    <!-- Specifications Table -->
-    <table class="specs-table">
-      <tr>
-        <th>Service Type</th>
-        <td><?= htmlspecialchars($shipment['product_type']) ?> - <?= htmlspecialchars($shipment['product_subtype']) ?></td>
-      </tr>
-      <tr>
-        <th>Weight</th>
-        <td>Net: <?= htmlspecialchars($shipment['weight']) ?> kg | Dim: <?= floatval($shipment['dim_weight']) ?> kg</td>
-      </tr>
-      <tr>
-        <th>Pieces (Pcs)</th>
-        <td><?= htmlspecialchars($shipment['pieces']) ?> pcs</td>
-      </tr>
-      <?php if ($shipment['product_type'] === 'COD'): ?>
-        <tr>
-          <th>COD Amount</th>
-          <td style="font-size: 11px; font-weight: 900;"><?= formatCurrency($shipment['cod_amount'], $isInternational) ?></td>
-        </tr>
-      <?php endif; ?>
-      <tr>
-        <th>Booking Date</th>
-        <td><?= date('d-M-Y H:i', strtotime($shipment['created_at'])) ?></td>
-      </tr>
-    </table>
-
-    <!-- Instructions Block -->
-    <div class="instructions-box">
-      <strong>Special Instructions:</strong><br>
-      <?= nl2br(htmlspecialchars($shipment['delivery_instructions'] ?: 'No instructions provided.')) ?>
-      <?php if (($shipment['booking_type'] ?? 'Normal') === 'Cut of Time'): ?>
-        <div style="color:#FF0000; font-weight:bold; margin-top:4px; font-size:8px;">The Delivery will Dispatch on Next Working Day</div>
-      <?php endif; ?>
+    <!-- COD Amount Section (Prominent Bold Highlight) -->
+    <div class="section-border" style="padding: 0;">
+      <div class="cod-amount-box">
+        <div class="cod-amount-title">COD AMOUNT</div>
+        <div class="cod-amount-value">Rs. <?= number_format($shipment['cod_amount']) ?> /-</div>
+      </div>
     </div>
 
-    <!-- Footer -->
-    <div class="footer-text">
-      Visit www.multicouriersolutions.com | Carrier Terms Apply
+    <!-- Special Instructions Section -->
+    <div class="section-border">
+      <div class="heading-title" style="font-size: 10px; margin-bottom: 4px;">SPECIAL INSTRUCTIONS</div>
+      <div class="instructions-card">
+        <?= nl2br(htmlspecialchars($shipment['delivery_instructions'] ?: 'No Special Instructions')) ?>
+        <?php if (($shipment['booking_type'] ?? 'Normal') === 'Cut of Time'): ?>
+          <div style="color:#FF0000; font-weight:bold; margin-top:4px; font-size:9.5px;">The Delivery will Dispatch on Next Working Day</div>
+        <?php endif; ?>
+      </div>
+    </div>
+
+    <!-- Footer Section -->
+    <div class="footer-section">
+      <div style="font-size:9px; font-weight:800; margin-bottom:2px;">THANK YOU FOR CHOOSING MULTI COURIER SOLUTIONS</div>
+      <div>VISIT: WWW.MULTICOURIERSOLUTIONS.COM</div>
     </div>
   </div>
 

@@ -80,7 +80,9 @@ class BookingPanelController {
                 $stmt_check = $db->prepare("SELECT COUNT(*) FROM shipments WHERE tracking_id = :tracking_id");
                 $stmt_check->execute([':tracking_id' => $consignment_no]);
                 if ($stmt_check->fetchColumn() > 0) {
-                    $consignment_no = $this->generateNextConsignmentNo();
+                    $_SESSION['flash_msg'] = "Error: Consignment Number " . $consignment_no . " already exists in the system.";
+                    header('Location: ' . BOOKING_URL . '/dashboard');
+                    exit();
                 }
             }
             
@@ -88,9 +90,37 @@ class BookingPanelController {
             $shipper_phone = trim($_POST['shipper_phone'] ?? '');
             $shipper_name = trim($_POST['shipper_name'] ?? '');
             $shipper_address = trim($_POST['shipper_address'] ?? '');
+            
+            $receiver_phone = trim($_POST['receiver_phone'] ?? '');
+            $receiver_name = trim($_POST['receiver_name'] ?? '');
+            $receiver_address = trim($_POST['receiver_address'] ?? '');
 
-            if (empty($shipper_name) || empty($shipper_phone) || empty($shipper_address)) {
-                $_SESSION['flash_msg'] = "Error: Shipper Name, Contact Number, and Address are mandatory fields.";
+            if (empty($shipper_name) || empty($shipper_phone) || empty($shipper_address) ||
+                empty($receiver_name) || empty($receiver_phone) || empty($receiver_address)) {
+                $_SESSION['flash_msg'] = "Error: Shipper/Receiver Name, Contact Number, and Address are mandatory fields.";
+                header('Location: ' . BOOKING_URL . '/dashboard');
+                exit();
+            }
+
+            // Phone Validation checks
+            $validatePhoneBackend = function($phone, $fieldName) {
+                if ($phone === '') {
+                    return "Error: {$fieldName} cannot be empty.";
+                }
+                if (!preg_match('/^[0-9]+$/', $phone)) {
+                    return "Error: {$fieldName} must contain only numbers (0-9).";
+                }
+                if (preg_match('/^0+$/', $phone)) {
+                    return "Error: {$fieldName} cannot consist only of zeros.";
+                }
+                return null;
+            };
+
+            $shipperPhoneErr = $validatePhoneBackend($shipper_phone, 'Shipper Phone Number');
+            $receiverPhoneErr = $validatePhoneBackend($receiver_phone, 'Receiver Phone Number');
+
+            if ($shipperPhoneErr || $receiverPhoneErr) {
+                $_SESSION['flash_msg'] = $shipperPhoneErr ?: $receiverPhoneErr;
                 header('Location: ' . BOOKING_URL . '/dashboard');
                 exit();
             }
@@ -520,7 +550,9 @@ class BookingPanelController {
                 }
                 $_SESSION['flash_msg'] = "Consignment " . $consignment_no . " booked successfully!";
                 $_SESSION['print_slip'] = $consignment_no;
-                $_SESSION['print_label'] = $consignment_no;
+                if ($product_type === 'COD') {
+                    $_SESSION['print_label'] = $consignment_no;
+                }
                 header('Location: ' . BOOKING_URL . '/dashboard');
                 exit();
             } else {
@@ -576,6 +608,11 @@ class BookingPanelController {
         
         if (!$shipment) {
             echo "<h1>Consignment not found</h1>";
+            exit();
+        }
+
+        if (($shipment['product_type'] ?? '') !== 'COD') {
+            echo "<h1>Labels can only be generated for COD shipments.</h1>";
             exit();
         }
         

@@ -21,7 +21,7 @@
         <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap:1rem;">
           <div class="form-group" style="margin-bottom:0;">
             <label class="form-label" for="consignment_no">Consignment No</label>
-            <input type="text" name="consignment_no" id="consignment_no" class="form-control" value="<?= htmlspecialchars($consignmentNo) ?>" readonly style="background:#EEF2F6; font-weight:700; color:var(--primary-royal); text-transform:uppercase;">
+            <input type="text" name="consignment_no" id="consignment_no" class="form-control" value="<?= htmlspecialchars($consignmentNo) ?>" style="font-weight:700; color:var(--primary-royal); text-transform:uppercase;" placeholder="Scan or Type Consignment No" required>
           </div>
           
           <div class="form-group" style="margin-bottom:0;">
@@ -1076,6 +1076,44 @@
       document.getElementById('input-fuel-charge').value = fuelCharges;
       document.getElementById('input-gst-charge').value = gst;
       document.getElementById('input-total-cost').value = total;
+    }
+
+    // Form Submit Phone Validation
+    const slideForm = document.getElementById('booking-slide-form');
+    if (slideForm) {
+      slideForm.addEventListener('submit', function(e) {
+        const shipperPhoneVal = document.getElementById('shipper_phone').value.trim();
+        const receiverPhoneVal = document.getElementById('receiver_phone').value.trim();
+        
+        const validatePhoneNumber = (val, name) => {
+          if (val === '') {
+            return `${name} cannot be empty.`;
+          }
+          if (!/^[0-9]+$/.test(val)) {
+            return `${name} must contain only numbers (0-9).`;
+          }
+          if (/^0+$/.test(val)) {
+            return `${name} cannot consist only of zeros.`;
+          }
+          return null;
+        };
+        
+        const shipperErr = validatePhoneNumber(shipperPhoneVal, 'Shipper Phone Number');
+        const receiverErr = validatePhoneNumber(receiverPhoneVal, 'Receiver Phone Number');
+        
+        if (shipperErr) {
+          e.preventDefault();
+          alert(shipperErr);
+          document.getElementById('shipper_phone').focus();
+          return false;
+        }
+        if (receiverErr) {
+          e.preventDefault();
+          alert(receiverErr);
+          document.getElementById('receiver_phone').focus();
+          return false;
+        }
+      });
     }
 
     // Initialize dropdowns
